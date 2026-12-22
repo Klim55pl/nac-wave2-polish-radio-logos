@@ -1,0 +1,28 @@
+NOTICE — znaki towarowe i źródła / trademarks and sources
+=========================================================
+
+Logotypy (pliki w katalogu POL/) przedstawiają marki stacji radiowych i są
+ZNAKAMI TOWAROWYMI / WŁASNOŚCIĄ odpowiednich nadawców. Nie są objęte licencją
+CC0 tego repozytorium. Udostępniono je wyłącznie w celu interoperacyjności —
+poprawnego wyświetlenia marki nadawanej stacji na ekranie własnego radia NAC.
+Brak afiliacji, sponsoringu ani aprobaty nadawców. Właściciel znaku może
+zażądać usunięcia swojego logo — zostanie usunięte.
+
+The logo image files in POL/ depict radio station brands and are TRADEMARKS /
+property of their respective broadcasters. They are NOT covered by this
+repository's CC0 license. They are provided for interoperability only (to show
+the correct station brand on one's own NAC head unit). No affiliation,
+sponsorship or endorsement. Any trademark owner may request removal of their
+logo and it will be removed.
+
+Źródła / sources
+----------------
+- Metoda modów, format logo, skrypt apply.sh: kevinbioj/psa-nac-wave2-system-tweaks
+  (https://github.com/kevinbioj/psa-nac-wave2-system-tweaks) — BRAK licencji /
+  no license (all rights reserved); linkowane, nie redystrybuowane.
+- Root/SSH: ludwig-v/open-my-nac (https://github.com/ludwig-v/open-my-nac) — GPL-2.0-only.
+- Pierwszy exploit: jcmfernandes/psa-nac-usbserial-overflow.
+- Kody PI/SId i materiał logo: radiopolska.pl.
+
+Tekst README i dane listy PI w tym repozytorium: CC0 1.0 (public domain),
+w zakresie podlegającym prawu autorskiemu. / README text and the PI list data: CC0 1.0.
