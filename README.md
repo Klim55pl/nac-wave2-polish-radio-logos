@@ -73,6 +73,37 @@ Ten pakiet jest celowo kompatybilny z automatycznym skryptem `apply.sh` z repo
 Potem jego `apply.sh` / `push_and_apply.sh` wgra całość (FRA + POL) jednym ruchem.
 Niczego z jego repo nie trzeba edytować poza dołożeniem plików i dopisaniem wierszy.
 
+### Tylko polskie logotypy, bez francuskich
+
+Repo kevinbioj zawiera 503 francuskie logotypy (ok. 15 MB). W Polsce są zbędne, a `apply.sh` wgrywa wszystko,
+co leży w `assets/stationLogos/`. Dlatego **przed wgraniem** usuń katalog `FRA/` ze swojej kopii repo na komputerze.
+
+Poniższe polecenia zastępują oba kroki z poprzedniej sekcji. Zacznij od świeżo sklonowanego repo kevinbioj
+i uruchom je **na komputerze, nie na NAC-u** (macOS, Linux lub Git Bash):
+
+```sh
+git clone https://github.com/kevinbioj/psa-nac-wave2-system-tweaks.git
+git clone https://github.com/Klim55pl/nac-wave2-polish-radio-logos.git
+
+PL="$PWD/nac-wave2-polish-radio-logos"
+cd psa-nac-wave2-system-tweaks/radio-logos/assets/stationLogos
+
+rm -r FRA            # bez francuskich logotypów
+cp -R "$PL/POL" .    # polskie logotypy
+
+# lista PI: fabryczne wiersze (ID do 717) + 11 polskich (ID 718-728)
+{ awk -F, 'NR == 1 || $1 <= 717' PI_Code_List.csv; tail -n +2 "$PL/PI_Code_List.PL-additions.csv"; } \
+  | awk '{ sub(/\r$/, ""); printf "%s\r\n", $0 }' > lista.tmp && mv lista.tmp PI_Code_List.csv
+```
+
+Sprawdź wynik: `ls` ma pokazać tylko `PI_Code_List.csv` i `POL`, a `tail -n 1 PI_Code_List.csv` wiersz o ID `728`.
+Potem wgraj całość jak zwykle, przez `push_and_apply.sh`.
+
+- **Fabryczne logotypy zostają**, także francuskie. Skrypt tylko dodaje i nadpisuje pliki, niczego nie usuwa.
+- **Masz już wgrane francuskie z tego moda?** Samo ponowne wgranie ich nie skasuje. Uruchom najpierw jego `revert.sh`
+  (przywraca fabryczny stan i usuwa też inne dodane logotypy), zrób power-cycle zapłonem i wgraj wersję polską.
+- **Jeździsz do Francji?** Wtedy zostaw `FRA/` i użyj sposobu z poprzedniej sekcji.
+
 > ⚠️ **Nigdy nie restartuj NAC-a komendą `reboot`** (ryzyko boot-loopa) — tylko normalny power-cycle zapłonem.
 > Nie ruszaj bootloadera/kernela. Minimalizuj zapisy (NAND się starzeje).
 
@@ -126,7 +157,8 @@ Polish radio station logos (FM + DAB+) for the **PSA/Stellantis NAC Wave 2** hea
 Peugeot 308 II (T9), firmware `21.08.90.52`. 11 logos in the required format (256×256, 8-bit RGB PNG, no alpha),
 named by **PI code** (FM) or **SId** (DAB+). Copy `POL/*.png` to
 `/media/datastore/radio/stationLogos/POL/` and append the rows from `PI_Code_List.PL-additions.csv`
-to the system `PI_Code_List.csv`. Requires root SSH via [open-my-nac](https://github.com/ludwig-v/open-my-nac);
+to the system `PI_Code_List.csv`. To skip kevinbioj's 503 French logos, delete `assets/stationLogos/FRA/` in your
+local clone before running `push_and_apply.sh` (commands in the Polish section above). Requires root SSH via [open-my-nac](https://github.com/ludwig-v/open-my-nac);
 apply flow/tooling from [kevinbioj/psa-nac-wave2-system-tweaks](https://github.com/kevinbioj/psa-nac-wave2-system-tweaks)
 (no license — linked, not redistributed). All logos are trademarks of their broadcasters, provided for
 interoperability only; README/data are CC0. See [`NOTICE`](NOTICE).
