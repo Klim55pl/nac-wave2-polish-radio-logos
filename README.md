@@ -62,12 +62,12 @@ Partycja eMMC jest domyślnie **tylko do odczytu** — przed zapisem i po nim u�
 Ten pakiet jest celowo kompatybilny z automatycznym skryptem `apply.sh` z repo
 **[kevinbioj/psa-nac-wave2-system-tweaks](https://github.com/kevinbioj/psa-nac-wave2-system-tweaks)**
 (katalog `radio-logos/`), który sam robi backup `stationLogos.orig.tgz`, remount eMMC i kopiowanie.
-„Sklejenie" to **2 proste kroki** w jego sklonowanym katalogu `radio-logos/`:
+„Sklejenie" to **2 proste kroki** w jego sklonowanym katalogu `radio-logos/assets/stationLogos/`:
 
 1. **Logotypy:** skopiuj cały katalog `POL/` z tego pakietu obok jego katalogu `FRA/`
-   (czyli do `radio-logos/FRA/` dołóż równoległy `radio-logos/POL/`).
+   (czyli obok `radio-logos/assets/stationLogos/FRA/` ma powstać `radio-logos/assets/stationLogos/POL/`).
 2. **Lista PI:** dopisz 11 wierszy z `PI_Code_List.PL-additions.csv` na końcu jego
-   `radio-logos/PI_Code_List.csv`. **Pomiń kolumnę `ID`** z moich wierszy i nadaj kolejne,
+   `radio-logos/assets/stationLogos/PI_Code_List.csv`. **Pomiń kolumnę `ID`** z moich wierszy i nadaj kolejne,
    wolne numery (jego plik kończy się na innym `ID` niż Twój) — reszta (`CC,PI,Logo`) zostaje.
 
 Potem jego `apply.sh` / `push_and_apply.sh` wgra całość (FRA + POL) jednym ruchem.
